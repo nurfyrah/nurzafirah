@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Users</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
+    rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#">
+            4A Project Repository
+        </a>
+
+        <button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+        id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                    href="dashboard.html">
+
+                    Dashboard
+
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                    href="projects.html">
+
+                    Projects
+
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active"
+                    href="users.html">
+
+                    Users
+
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Header -->
+<div class="container mt-5">
+
+    <h1 class="fw-bold">
+        Users
+    </h1>
+
+    <p class="text-secondary">
+        Registered users in the system.
+    </p>
+
+</div>
+
+<!-- Users Table -->
+<div class="container mt-4">
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h4 class="fw-bold">
+                    User List
+                </h4>
+
+                <button class="btn btn-primary rounded-pill">
+
+                    <i class="bi bi-person-plus-fill"></i>
+
+                    Add User
+
+                </button>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>
+                                Profile
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Role
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+
+                                <i class="bi bi-person-circle fs-3 text-primary"></i>
+
+                            </td>
+
+                            <td>
+                                Nur Zafirah
+                            </td>
+
+                            <td>
+                                nurzafirah@gmail.com
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-dark">
+
+                                    Administrator
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+
+                                    Active
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <i class="bi bi-person-circle fs-3 text-success"></i>
+
+                            </td>
+
+                            <td>
+                                Ali Ahmad
+                            </td>
+
+                            <td>
+                                ali@gmail.com
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-primary">
+
+                                    User
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+
+                                    Active
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <i class="bi bi-person-circle fs-3 text-warning"></i>
+
+                            </td>
+
+                            <td>
+                                Siti Aisyah
+                            </td>
+
+                            <td>
+                                siti@gmail.com
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-info text-dark">
+
+                                    Editor
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Pending
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="text-center py-4 text-secondary mt-5">
+
+    © 2026 4A Project Repository
+
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Dark Mode Script -->
+<script>
+const darkModeToggle = document.getElementById('darkModeToggle');
+const darkModeIcon = document.getElementById('darkModeIcon');
+const htmlElement = document.documentElement;
+
+const currentTheme = localStorage.getItem('theme') || 'light';
+htmlElement.setAttribute('data-bs-theme', currentTheme);
+updateIcon(currentTheme);
+
+darkModeToggle.addEventListener('click', () => {
+    const currentTheme = htmlElement.getAttribute('data-bs-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+    htmlElement.setAttribute('data-bs-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateIcon(newTheme);
+});
+
+function updateIcon(theme) {
+    if (theme === 'dark') {
+        darkModeIcon.className = 'bi bi-sun-fill';
+    } else {
+        darkModeIcon.className = 'bi bi-moon-stars-fill';
+    }
+}
+</script>
+
+</body>
+</html>

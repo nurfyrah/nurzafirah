@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>4A Project Repository Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">4A Project Repository</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link active" href="dashboard.html">Dashboard</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="projects.html">Projects</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="users.html">Users</a>
+                </li>
+
+                <li class="nav-item">
+                    <button class="dark-mode-toggle" id="darkModeToggle">
+                        <i class="bi bi-moon-stars-fill" id="darkModeIcon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Dashboard Header -->
+<div class="container mt-5">
+    <h1 class="fw-bold">Dashboard</h1>
+    <p class="text-secondary">Welcome back, Nur Zafirah 👋 Here’s your project overview today.</p>
+</div>
+
+<!-- Summary Cards -->
+<div class="container mt-4">
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-secondary">Total Users</h6>
+                        <h2 class="fw-bold">120</h2>
+                    </div>
+                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-secondary">Total Projects</h6>
+                        <h2 class="fw-bold">35</h2>
+                    </div>
+                    <i class="bi bi-folder-fill fs-1 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-secondary">Completed Tasks</h6>
+                        <h2 class="fw-bold">87</h2>
+                    </div>
+                    <i class="bi bi-check-circle-fill fs-1 text-warning"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Chart Section -->
+<div class="container mt-5">
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+            <h4 class="fw-bold mb-4">Monthly Progress</h4>
+
+            <canvas id="myChart"></canvas>
+
+            <!-- Progress Bar -->
+            <div class="mt-5">
+                <div class="d-flex justify-content-between mb-2">
+                    <h6 class="fw-bold">Project Completion</h6>
+                    <span>75%</span>
+                </div>
+
+                <div class="progress" style="height:20px;">
+                    <div class="progress-bar bg-primary" style="width:75%"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="container mt-5">
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+            <h4 class="fw-bold mb-4">Recent Activity</h4>
+
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">✅ New project added</li>
+                <li class="list-group-item">✅ User registered</li>
+                <li class="list-group-item">✅ Report generated</li>
+                <li class="list-group-item">✅ Monthly progress updated</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center py-4 text-secondary mt-5">
+    © 2026 4A Project Repository. All Rights Reserved.
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Chart Script -->
+<script>
+const ctx = document.getElementById('myChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Projects Completed',
+            data: [12, 19, 8, 15, 20, 30],
+            borderColor: '#eb0bb3',
+            backgroundColor: 'rgba(235, 11, 179, 0.25)',
+            borderWidth: 3,
+            pointBackgroundColor: '#eb0bb3',
+            pointBorderColor: '#ffffff',
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+<!-- Dark Mode Script -->
+<script>
+const darkModeToggle = document.getElementById('darkModeToggle');
+const darkModeIcon = document.getElementById('darkModeIcon');
+const htmlElement = document.documentElement;
+
+const currentTheme = localStorage.getItem('theme') || 'light';
+htmlElement.setAttribute('data-bs-theme', currentTheme);
+updateIcon(currentTheme);
+
+darkModeToggle.addEventListener('click', () => {
+    const currentTheme = htmlElement.getAttribute('data-bs-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+    htmlElement.setAttribute('data-bs-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateIcon(newTheme);
+});
+
+function updateIcon(theme) {
+    if (theme === 'dark') {
+        darkModeIcon.className = 'bi bi-sun-fill';
+    } else {
+        darkModeIcon.className = 'bi bi-moon-stars-fill';
+    }
+}
+</script>
+
+</body>
+</html>
