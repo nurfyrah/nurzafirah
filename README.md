@@ -1,49 +1,53 @@
-# 4A Project Repository System
+# CakePHP Application Skeleton
 
-## Project Description
-This project is a web-based dashboard system developed for IMS566 Advanced Web Design Development and Content Management assignment.
+![Build Status](https://github.com/cakephp/app/actions/workflows/ci.yml/badge.svg?branch=master)
+[![Total Downloads](https://img.shields.io/packagist/dt/cakephp/app.svg?style=flat-square)](https://packagist.org/packages/cakephp/app)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%207-brightgreen.svg?style=flat-square)](https://github.com/phpstan/phpstan)
 
-The system allows users to log in and access dashboard information including projects, users, charts, and analytics.
+A skeleton for creating applications with [CakePHP](https://cakephp.org) 4.x.
 
----
+The framework source code can be found here: [cakephp/cakephp](https://github.com/cakephp/cakephp).
 
-## Features Included
+## Installation
 
-- Responsive Login Page
-- Dashboard Page
-- Projects Management Page
-- Users Management Page
-- Data Visualisation using Chart.js
-- Responsive Navigation Bar
-- Dark Mode Toggle
-- Bootstrap 5 UI Design
+1. Download [Composer](https://getcomposer.org/doc/00-intro.md) or update `composer self-update`.
+2. Run `php composer.phar create-project --prefer-dist cakephp/app [app_name]`.
 
----
+If Composer is installed globally, run
 
-## Instructions to Test Login
+```bash
+composer create-project --prefer-dist cakephp/app
+```
 
-Use the following credentials to log in:
+In case you want to use a custom app dir name (e.g. `/myapp/`):
 
-Email:
-nurzafirah@gmail.com
+```bash
+composer create-project --prefer-dist cakephp/app myapp
+```
 
-Password:
-12345
+You can now either use your machine's webserver to view the default home page, or start
+up the built-in webserver with:
 
----
+```bash
+bin/cake server -p 8765
+```
 
-## Frameworks / Libraries Used
+Then visit `http://localhost:8765` to see the welcome page.
 
-- Bootstrap 5
-- Bootstrap Icons
-- Chart.js
-- Vanta.js
-- Google Fonts
+## Update
 
----
+Since this skeleton is a starting point for your application and various files
+would have been modified as per your needs, there isn't a way to provide
+automated upgrades, so you have to do any updates manually.
 
-## Developed By
+## Configuration
 
-Nur Zafirah
-IMS566 Individual Assignment
-UiTM Puncak Perdana
+Read and edit the environment specific `config/app_local.php` and set up the
+`'Datasources'` and any other configuration relevant for your application.
+Other environment agnostic settings can be changed in `config/app.php`.
+
+## Layout
+
+The app skeleton uses [Milligram](https://milligram.io/) (v1.3) minimalist CSS
+framework by default. You can, however, replace it with any other library or
+custom styles.
